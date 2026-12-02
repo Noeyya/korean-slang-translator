@@ -127,6 +127,28 @@ def analyze_korean_slang(input_text: str, example_count: int) -> pd.DataFrame:
 
     return pd.DataFrame(rows)
 
+def render_vertical_slang_tables(df: pd.DataFrame):
+  records = df.to_dict(orient="records")
+  if not records:
+    return
+
+  per_row = 3
+  for start in range(0, len(records), per_row):
+    chunk = records[start : start + per_row]
+    cols = st.columns(len(chunk))
+
+    for col, row in zip(cols, chunk):
+      with col:
+        word_title = row.get("คำศัพท์วัยรุ่นหรือคำย่อ (Korean)", "-")
+        st.markdown(f"#### {word_title}")
+
+        vertical_df = pd.DataFrame([
+            {"หัวข้อ": k, "รายละเอียด": v}
+            for k, v in row.items()
+            if k != "คำศัพท์วัยรุ่นหรือคำย่อ (Korean)"
+        ])
+        st.table(vertical_df)
+
 # ==========================================
 # ส่วนรับ Input จากผู้ใช้ (Tab พิมพ์ข้อความ vs อัปโหลดไฟล์)
 # ==========================================
@@ -152,7 +174,7 @@ with tab1:
                         st.info("ไม่พบคำศัพท์สแลงวัยรุ่นในข้อความที่ระบุ")
                     else:
                         st.success(f"วิเคราะห์เสร็จสิ้น! พบคำศัพท์สแลงทั้งหมด {len(df_result)} คำ")
-                        st.dataframe(df_result, use_container_width=True, hide_index=True)
+                        render_vertical_slang_tables(df_result)
 
                         # ปุ่มดาวน์โหลดผลลัพธ์เป็น CSV
                         csv_data = df_result.to_csv(index=False).encode("utf-8-sig")
@@ -177,7 +199,7 @@ with tab2:
                 df_input = pd.read_excel(uploaded_file)
 
             st.write("ตัวอย่างข้อมูลจากไฟล์ที่อัปโหลด:")
-            st.dataframe(df_input.head(), use_container_width=True)
+            render_vertical_slang_tables(df_file_result)
 
             target_col = st.selectbox("เลือกคอลัมน์ที่เก็บคำศัพท์หรือข้อความภาษาเกาหลี:", df_input.columns)
             submit_file = st.button("🚀 แปลคำศัพท์จากไฟล์", type="primary", key="btn_file")
