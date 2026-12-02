@@ -95,7 +95,7 @@ def analyze_korean_slang(input_text: str, example_count: int) -> pd.DataFrame:
     """
 
     response = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash",
         contents=f"ช่วยวิเคราะห์และแปลคำศัพท์สแลงเกาหลีจากข้อมูลต่อไปนี้:\n{input_text}",
         config=types.GenerateContentConfig(
             system_instruction=system_instruction,
