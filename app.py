@@ -136,7 +136,7 @@ with tab1:
     sample_prompt = "รบกวนแปลคำว่า: 갓생, 뇌절, TMI, 킹받네 และประโยค '오늘 완전 럭키비키잖아!'"
     user_text = st.text_area(
         "ป้อนคำศัพท์สแลงเกาหลี (คั่นด้วยจุลภาคหรือขึ้นบรรทัดใหม่) หรือวางประโยคภาษาเกาหลี:",
-        value=sample_prompt,
+        placeholder=sample_prompt,
         height=120
     )
     submit_text = st.button("🔍 วิเคราะห์และแปลคำศัพท์", type="primary", key="btn_text")
